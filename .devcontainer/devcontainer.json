@@ -1,0 +1,17 @@
+{
+  "name": "java25-demo",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "mounts": ["type=tmpfs,destination=/tmp,tmpfs-mode=1777"],
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "25",
+      "jdkDistro": "tem",
+      "installMaven": "true"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["vscjava.vscode-java-pack", "mhutchie.git-graph"]
+    }
+  }
+}
