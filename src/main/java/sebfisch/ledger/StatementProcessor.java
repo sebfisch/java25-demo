@@ -82,6 +82,7 @@ public final class StatementProcessor {
      * This version names every record component,
      * even those it never uses — task T2.1 cleans this up.
      */
+    @SuppressWarnings("unused")
     public static String describe(Transaction transaction) {
         return switch (transaction) {
             case Deposit(long cents, Instant at) ->
