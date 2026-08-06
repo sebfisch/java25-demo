@@ -3,9 +3,12 @@ package sebfisch.ledger;
 import java.time.Instant;
 import java.util.List;
 import java.util.Random;
+import java.util.function.Function;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -86,5 +89,18 @@ class GatherTests {
         assertEquals(
                 amounts.stream().filter(cents -> cents > 0).toList(),
                 amounts.stream().gather(Gather.filtering(cents -> cents > 0)).toList());
+    }
+
+    @ParameterizedTest
+    @MethodSource("randomAmounts")
+    void flatMappingGathererAgreesWithStreamFlatMap(List<Long> amounts) {
+        Function<Long,Stream<Long>> mapper = cents -> cents > 0 ? Stream.of(cents, -cents) : Stream.of(cents);
+        assertEquals(
+                amounts.stream().flatMap(mapper).toList(),
+                amounts.stream().gather(Gather.flatMapping(mapper)).toList());
+    }
+    @Test
+    void isOutgoingReturnsFalseForDeposit() {
+        assertFalse(new Deposit(100L).isOutgoing());
     }
 }

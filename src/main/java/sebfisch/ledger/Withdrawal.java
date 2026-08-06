@@ -10,11 +10,14 @@ import java.time.Instant;
  */
 public record Withdrawal(long cents, Instant at) implements Transaction {
 
-    /** Creates a withdrawal of the given positive amount, stamped with the current time. */
-    public static Withdrawal of(long cents) {
+    public Withdrawal {
         if (cents <= 0) {
             throw new IllegalArgumentException("amount must be positive: " + cents);
         }
-        return new Withdrawal(cents, Instant.now());
+    }
+
+    /** Creates a withdrawal of the given positive amount, stamped with the current time. */
+    public Withdrawal(long cents) {
+        this(cents, Instant.now());
     }
 }

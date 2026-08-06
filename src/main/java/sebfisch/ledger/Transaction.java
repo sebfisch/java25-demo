@@ -29,4 +29,12 @@ public sealed interface Transaction permits Deposit, Withdrawal, Transfer {
             case Transfer(_, long cents, _) -> -cents;
         };
     }
+
+    default boolean isOutgoing() {
+        return switch(this) {
+            case Deposit _ -> false;
+            case Withdrawal _ -> true;
+            case Transfer _ -> true;
+        };
+    }
 }

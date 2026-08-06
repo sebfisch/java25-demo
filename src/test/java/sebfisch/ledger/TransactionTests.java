@@ -43,6 +43,6 @@ class TransactionTests {
 
     @Test
     void withdrawalFactoryRejectsNonPositiveAmounts() {
-        assertThrows(IllegalArgumentException.class, () -> Withdrawal.of(0));
+        assertThrows(IllegalArgumentException.class, () -> new Withdrawal(0));
     }
 }

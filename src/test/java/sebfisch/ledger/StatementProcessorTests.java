@@ -78,4 +78,10 @@ class StatementProcessorTests {
     void emptyLogYieldsEmptyStatement() {
         assertEquals(List.of(), StatementProcessor.statement(Stream.of()));
     }
+
+    @Test
+    void negativeDepositsAreMalformed() {
+        assertEquals(Optional.empty(),
+                StatementProcessor.parse("2025-01-03T10:15:30Z,deposit,-500"));
+    }
 }

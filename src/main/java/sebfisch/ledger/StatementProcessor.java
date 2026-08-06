@@ -30,7 +30,7 @@ public final class StatementProcessor {
     public static Optional<Transaction> parse(String line) {
         try {
             return Optional.of(parseStrict(line));
-        } catch (MalformedLine e) {
+        } catch (MalformedLine _) {
             return Optional.empty();
         }
     }
@@ -51,13 +51,7 @@ public final class StatementProcessor {
                 case "transfer" -> new Transfer(fields[3].strip(), cents, at);
                 default -> throw new MalformedLine(line);
             };
-        } catch (DateTimeParseException e) {
-            throw new MalformedLine(line);
-        } catch (NumberFormatException e) {
-            throw new MalformedLine(line);
-        } catch (IllegalArgumentException e) {
-            throw new MalformedLine(line);
-        } catch (ArrayIndexOutOfBoundsException e) {
+        } catch (DateTimeParseException | IllegalArgumentException | ArrayIndexOutOfBoundsException _) {
             throw new MalformedLine(line);
         }
     }
@@ -82,14 +76,13 @@ public final class StatementProcessor {
      * This version names every record component,
      * even those it never uses — task T2.1 cleans this up.
      */
-    @SuppressWarnings("unused")
     public static String describe(Transaction transaction) {
         return switch (transaction) {
-            case Deposit(long cents, Instant at) ->
+            case Deposit(long cents, _) ->
                 "deposit of " + euros(cents);
-            case Withdrawal(long cents, Instant at) ->
+            case Withdrawal(long cents, _) ->
                 "withdrawal of " + euros(cents);
-            case Transfer(String counterparty, long cents, Instant at) ->
+            case Transfer(String counterparty, long cents, _) ->
                 "transfer of " + euros(cents) + " to " + counterparty;
         };
     }

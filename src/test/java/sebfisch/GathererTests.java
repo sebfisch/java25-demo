@@ -1,11 +1,15 @@
 package sebfisch;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Gatherers;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import org.junit.jupiter.api.Test;
+
+import sebfisch.ledger.StatementProcessor;
 
 /**
  * Executable specification of the built-in gatherers (JEP 485)

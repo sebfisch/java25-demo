@@ -9,6 +9,12 @@ import java.time.Instant;
  */
 public record Deposit(long cents, Instant at) implements Transaction {
 
+    public Deposit {
+        if (cents <= 0) {
+            throw new IllegalArgumentException("amount must be positive: " + cents);
+        }
+    }
+
     /** Convenience constructor stamping the current time. */
     public Deposit(long cents) {
         this(cents, Instant.now());
